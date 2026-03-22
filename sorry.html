@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sorry Annayya</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      overflow: hidden;
+      padding: 15px;
+    }
+
+    .container {
+      text-align: center;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 30px 20px 70px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      width: 100%;
+      max-width: 350px;
+      position: relative;
+      color: white;
+    }
+
+    h1 {
+      color: #93c5fd;
+      margin-bottom: 25px;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .btn {
+      border: none;
+      padding: 14px 16px;
+      margin: 10px 0;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    #yesBtn {
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      color: white;
+      font-size: 18px;
+      width: 90%;
+      max-width: 260px;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 4px 15px rgba(37,99,235,0.4);
+    }
+
+    #yesBtn:active {
+      transform: scale(0.96);
+    }
+
+    #noBtn {
+      background-color: rgba(255,255,255,0.2);
+      color: white;
+      font-size: 14px;
+      position: absolute;
+      width: 65%;
+      max-width: 180px;
+      backdrop-filter: blur(6px);
+    }
+
+    #message {
+      margin-top: 25px;
+      font-size: 16px;
+      color: #e0f2fe;
+      display: none;
+    }
+
+    @media (max-width: 400px) {
+      h1 { font-size: 22px; }
+      #yesBtn { font-size: 17px; }
+      #message { font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Sorry Annayya! 😔</h1>
+
+    <button id="yesBtn" class="btn">Okay, Accepted 💙</button>
+    <button id="noBtn" class="btn">Chal Dobbey 😏</button>
+
+    <div id="message">
+      Thanks annayya! I know nareeenanna is the best! hehe! 😄
+    </div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const message = document.getElementById('message');
+    const container = document.querySelector('.container');
+
+    yesBtn.addEventListener('click', () => {
+      message.style.display = 'block';
+    });
+
+    function moveButton() {
+      const maxX = container.clientWidth - noBtn.offsetWidth;
+      const maxY = container.clientHeight - noBtn.offsetHeight;
+
+      const randomX = Math.random() * maxX;
+      const randomY = Math.random() * maxY;
+
+      noBtn.style.left = randomX + 'px';
+      noBtn.style.top = randomY + 'px';
+    }
+
+    window.onload = () => {
+      noBtn.style.top = '68%';
+      noBtn.style.left = '20%';
+    };
+
+    noBtn.addEventListener('mouseover', moveButton);
+
+    noBtn.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      moveButton();
+    });
+  </script>
+
+</body>
+</html>
